@@ -4,7 +4,7 @@ go 1.24.0
 
 toolchain go1.25.3
 
-require cloud.google.com/go/firestore v1.19.0
+require cloud.google.com/go/firestore v1.20.0
 
 require (
 	cloud.google.com/go v0.121.6 // indirect
