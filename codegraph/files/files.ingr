@@ -1,0 +1,20 @@
+# INGR.io | files: $ID, content_hash, language, size:int, node_count:int, errors
+".github/workflows/ci.yml"
+"a7ae1a71e1bbacd3b5ff076e9af1fe76f1ba5640364c120c5d9733cea9ed5a75"
+"yaml"
+758
+0
+null
+"auth_user_created.go"
+"719fb4bd83c26d7bbe2aeb331f8f88550e1e9b9497f1cf16492672ab5bf94c2c"
+"go"
+2003
+16
+null
+"auth_user_created_test.go"
+"968eb3e5b7e0591f1ddf0589d3659abdfbf96c9facf4712dcaf996c890913af5"
+"go"
+1209
+8
+null
+# 3 records
