@@ -21,10 +21,12 @@ var newDbClient = func() (dbClient, error) {
 
 var users *firestore.CollectionRef
 
+var logFatalf = log.Fatalf
+
 func initDb() {
 	var err error
 	if db, err = newDbClient(); err != nil {
-		log.Fatalf("Failed to init firestore client: %v", err)
+		logFatalf("Failed to init firestore client: %v", err)
 		return
 	}
 	users = db.Collection("users")
@@ -49,6 +51,18 @@ type User struct {
 	EmailVerified bool      `json:"emailVerified,omitempty" firestore:"emailVerified,omitempty"`
 }
 
+var createUser = func(transaction *firestore.Transaction, e AuthEvent) error {
+	userDocRef := users.Doc(e.UID)
+	return transaction.Create(
+		userDocRef,
+		User{
+			Email:         e.Email,
+			EmailVerified: e.EmailVerified,
+			Title:         e.DisplayName,
+			Created:       e.Metadata.CreatedAt,
+		})
+}
+
 // AuthUserCreated is triggered by Firestore Auth event
 func AuthUserCreated(ctx context.Context, e AuthEvent) error {
 	if e.UID == "" {
@@ -58,15 +72,7 @@ func AuthUserCreated(ctx context.Context, e AuthEvent) error {
 		initDb()
 	}
 	if err := db.RunTransaction(ctx, func(ctx context.Context, transaction *firestore.Transaction) (err error) {
-		userDocRef := users.Doc(e.UID)
-		return transaction.Create(
-			userDocRef,
-			User{
-				Email:         e.Email,
-				EmailVerified: e.EmailVerified,
-				Title:         e.DisplayName,
-				Created:       e.Metadata.CreatedAt,
-			})
+		return createUser(transaction, e)
 	}); err != nil {
 		return fmt.Errorf("failed to create user record: %w", err)
 	}
