@@ -18,3 +18,4 @@
 **/vendor
 /private_keys/
 **/*.log
+.DS_Store
