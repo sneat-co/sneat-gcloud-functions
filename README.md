@@ -1,4 +1,6 @@
-# sneat-gcloud-functions
+# Sneat Google Cloud Functions
+
+Sneat Google Cloud Functions is an active Go repository of serverless Google Cloud Functions for platform account and data lifecycle events. It currently provisions user records from Firebase Authentication events in Firestore.
 
 <!-- dev-approach:v1 -->
 ## Our approach to development
