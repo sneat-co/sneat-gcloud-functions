@@ -2,7 +2,7 @@ module gfuncs
 
 go 1.26.0
 
-toolchain go1.27.0
+toolchain go1.27.1
 
 require cloud.google.com/go/firestore v1.25.0
 
