@@ -127,3 +127,38 @@ func TestInitDb_NewClientError(t *testing.T) {
 		t.Fatal("expected logFatalf to be invoked on client init error")
 	}
 }
+
+func TestNewDbClient_Default(t *testing.T) {
+	t.Setenv("FIRESTORE_EMULATOR_HOST", "localhost:8080")
+	c, err := newDbClient()
+	if err != nil {
+		t.Fatalf("unexpected error from default newDbClient with emulator: %v", err)
+	}
+	if c == nil {
+		t.Fatal("expected non-nil dbClient")
+	}
+}
+
+func TestCreateUser_Default(t *testing.T) {
+	cleanup, _ := restore()
+	defer cleanup()
+
+	t.Setenv("FIRESTORE_EMULATOR_HOST", "localhost:8080")
+	fc, err := firestore.NewClient(context.Background(), "sneat-team")
+	if err != nil {
+		t.Fatalf("NewClient: %v", err)
+	}
+	defer func() { _ = fc.Close() }()
+
+	users = fc.Collection("users")
+	tx := &firestore.Transaction{}
+	err = createUser(tx, AuthEvent{
+		UID:           "u123",
+		DisplayName:   "Alice",
+		Email:         "alice@example.com",
+		EmailVerified: true,
+	})
+	if err != nil {
+		t.Fatalf("unexpected error from createUser: %v", err)
+	}
+}
